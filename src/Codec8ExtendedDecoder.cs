@@ -92,7 +92,7 @@ public sealed class IOElementCodec8Extended
 		this.oneByteValuesCountBytes = bytes.Slice(currentIndex, 2).ToArray();
 		currentIndex += 2;
 
-		ushort oneByteValuesCount = BytesToNumbers.GetUInt16(this.oneByteValuesCountBytes);
+		ushort oneByteValuesCount = BinaryPrimitives.ReadUInt16BigEndian(this.oneByteValuesCountBytes);
 		this.oneByteIdValuePairs = new List<(byte[], byte)>((int)oneByteValuesCount);
 
 		for (int i = 0; i < oneByteValuesCount; i++)
@@ -104,7 +104,7 @@ public sealed class IOElementCodec8Extended
 		this.twoByteValuesCountBytes = bytes.Slice(currentIndex, 2).ToArray();
 		currentIndex += 2;
 
-		ushort twoByteValuesCount = BytesToNumbers.GetUInt16(this.twoByteValuesCountBytes);
+		ushort twoByteValuesCount = BinaryPrimitives.ReadUInt16BigEndian(this.twoByteValuesCountBytes);
 		this.twoByteIdValuePairs = new List<(byte[], byte[])>((int)twoByteValuesCount);
 
 		for (int i = 0; i < twoByteValuesCount; i++)
@@ -116,7 +116,7 @@ public sealed class IOElementCodec8Extended
 		this.fourByteValuesCountBytes = bytes.Slice(currentIndex, 2).ToArray();
 		currentIndex += 2;
 
-		ushort fourByteValuesCount = BytesToNumbers.GetUInt16(this.fourByteValuesCountBytes);
+		ushort fourByteValuesCount = BinaryPrimitives.ReadUInt16BigEndian(this.fourByteValuesCountBytes);
 		this.fourByteIdValuePairs = new List<(byte[], byte[])>(fourByteValuesCount);
 
 		for (int i = 0; i < fourByteValuesCount; i++)
@@ -128,7 +128,7 @@ public sealed class IOElementCodec8Extended
 		this.eightByteValuesCountBytes = bytes.Slice(currentIndex, 2).ToArray();
 		currentIndex += 2;
 
-		ushort eightByteValuesCount = BytesToNumbers.GetUInt16(this.eightByteValuesCountBytes);
+		ushort eightByteValuesCount = BinaryPrimitives.ReadUInt16BigEndian(this.eightByteValuesCountBytes);
 		this.eightByteIdValuePairs = new List<(byte[], byte[])>(eightByteValuesCount);
 
 		for (int i = 0; i < eightByteValuesCount; i++)
@@ -140,12 +140,12 @@ public sealed class IOElementCodec8Extended
 		this.xByteValuesCountBytes = bytes.Slice(currentIndex, 2).ToArray();
 		currentIndex += 2;
 
-		ushort xByteValuesCount = BytesToNumbers.GetUInt16(this.xByteValuesCountBytes);
+		ushort xByteValuesCount = BinaryPrimitives.ReadUInt16BigEndian(this.xByteValuesCountBytes);
 		this.xByteIdValuePairs = new List<(byte[], byte[])>(xByteValuesCount);
 
 		for (int i = 0; i < xByteValuesCount; i++)
 		{
-			ushort xValueLengthInBytes = BytesToNumbers.GetUInt16(bytes.Slice(currentIndex + 2, 2));
+			ushort xValueLengthInBytes = BinaryPrimitives.ReadUInt16BigEndian(bytes.Slice(currentIndex + 2, 2));
 			this.xByteIdValuePairs.Add((bytes.Slice(currentIndex, 2).ToArray(), bytes.Slice(currentIndex + 4, xValueLengthInBytes).ToArray()));
 			currentIndex += (4 + xValueLengthInBytes);
 		}
@@ -215,7 +215,7 @@ public sealed class AvlDataCodec8Extended
 	/// <returns>DateTimeOffset</returns>
 	public DateTimeOffset GetTimestamp()
 	{
-		ulong totalMilliseconds = BytesToNumbers.GetUInt64(this.timestampBytes);
+		ulong totalMilliseconds = BinaryPrimitives.ReadUInt64BigEndian(this.timestampBytes);
 
 		return DateTimeOffset.FromUnixTimeMilliseconds((long)totalMilliseconds);
 	}
@@ -339,7 +339,7 @@ public sealed class Codec8ExtendedFrame : Codec8ExtendedFrameBase
 	/// <returns>How many bytes are between Codec ID and Number Of Data 2</returns>
 	public uint GetDataFieldLength()
 	{
-		return BytesToNumbers.GetUInt32(this.dataFieldLengthBytes);
+		return BinaryPrimitives.ReadUInt32BigEndian(this.dataFieldLengthBytes);
 	}
 }
 
@@ -444,7 +444,7 @@ public static class Codec8ExtendedDecoder
 		}
 
 		ReadOnlySpan<byte> dataFieldLengthBytes = bytes.Slice(currentIndex, sizeof(uint));
-		uint dataFieldLength = BytesToNumbers.GetUInt32(dataFieldLengthBytes);
+		uint dataFieldLength = BinaryPrimitives.ReadUInt32BigEndian(dataFieldLengthBytes);
 
 		currentIndex += sizeof(uint);
 

@@ -187,7 +187,7 @@ public sealed class AvlDataCodec8
 	/// <returns>DateTimeOffset</returns>
 	public DateTimeOffset GetTimestamp()
 	{
-		ulong totalMilliseconds = BytesToNumbers.GetUInt64(this.timestampBytes);
+		ulong totalMilliseconds = BinaryPrimitives.ReadUInt64BigEndian(this.timestampBytes);
 
 		return DateTimeOffset.FromUnixTimeMilliseconds((long)totalMilliseconds);
 	}
@@ -311,7 +311,7 @@ public sealed class Codec8Frame : Codec8FrameBase
 	/// <returns>How many bytes are between Codec ID and Number Of Data 2</returns>
 	public uint GetDataFieldLength()
 	{
-		return BytesToNumbers.GetUInt32(this.dataFieldLengthBytes);
+		return BinaryPrimitives.ReadUInt32BigEndian(this.dataFieldLengthBytes);
 	}
 }
 
@@ -416,7 +416,7 @@ public static class Codec8Decoder
 		}
 
 		ReadOnlySpan<byte> dataFieldLengthBytes = bytes.Slice(currentIndex, sizeof(uint));
-		uint dataFieldLength = BytesToNumbers.GetUInt32(dataFieldLengthBytes);
+		uint dataFieldLength = BinaryPrimitives.ReadUInt32BigEndian(dataFieldLengthBytes);
 
 		currentIndex += sizeof(uint);
 

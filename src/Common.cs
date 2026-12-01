@@ -257,7 +257,7 @@ public sealed class GPSElement
 	/// <returns>Longitude as int</returns>
 	public int GetLongitude()
 	{
-		return BytesToNumbers.GetInt32(this.longitudeBytes);
+		return BinaryPrimitives.ReadInt32BigEndian(this.longitudeBytes);
 	}
 
 	private const float precisionDivider = 10_000_000;
@@ -277,7 +277,7 @@ public sealed class GPSElement
 	/// <returns>Latitude as int</returns>
 	public int GetLatitude()
 	{
-		return BytesToNumbers.GetInt32(this.latitudeBytes);
+		return BinaryPrimitives.ReadInt32BigEndian(this.latitudeBytes);
 	}
 
 	/// <summary>
@@ -315,7 +315,7 @@ public sealed class GPSElement
 	/// <returns>Altitude as short</returns>
 	public short GetAltitude()
 	{
-		return BytesToNumbers.GetInt16(this.altitudeBytes);
+		return BinaryPrimitives.ReadInt16BigEndian(this.altitudeBytes);
 	}
 
 	/// <summary>
@@ -324,7 +324,7 @@ public sealed class GPSElement
 	/// <returns>Angle as ushort</returns>
 	public ushort GetAngle()
 	{
-		return BytesToNumbers.GetUInt16(this.angleBytes);
+		return BinaryPrimitives.ReadUInt16BigEndian(this.angleBytes);
 	}
 
 	/// <summary>
@@ -333,7 +333,7 @@ public sealed class GPSElement
 	/// <returns>Speed as ushort</returns>
 	public ushort GetSpeed()
 	{
-		return BytesToNumbers.GetUInt16(this.speedBytes);
+		return BinaryPrimitives.ReadUInt16BigEndian(this.speedBytes);
 	}
 
 	/// <summary>

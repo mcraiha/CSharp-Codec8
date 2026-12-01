@@ -388,7 +388,7 @@ public static class GenericDecoder
 	/// <summary>
 	/// Try to parse Codec8Frame, Codec8ExtendedFrame, Codec8FrameNoCRC or Codec8ExtendedFrameNoCRC from given hexadecimal string
 	/// </summary>
-	/// <param name="hexadecimal">Hexadecimal input string</param>
+	/// <param name="hexadecimal">Hexadecimal input string, remove dashes before calling!</param>
 	/// <returns>Union of GenericParseResult</returns>
 	public static GenericParseResult GenericParseHexadecimalString(string hexadecimal)
 	{
@@ -444,7 +444,7 @@ public static class GenericDecoder
 	/// Try to parse compatible structure from given hexadecimal string
 	/// </summary>
 	/// <remarks>This method will be dropped when .NET 10 support ends! Use <c>GenericParseHexadecimalString</c> if you want to be future-proof</remarks>
-	/// <param name="hexadecimal">Hexadecimal input string</param>
+	/// <param name="hexadecimal">Hexadecimal input string, remove dashes before calling!</param>
 	/// <returns>GenericDecodeResult to indicate if parse was success, and valueOrError that contains either <c>Codec8Frame</c>, <c>Codec8ExtendedFrame</c>, <c>UdpChannelHeader</c> + <c>AvlDataEncapsulated</c> + <c>Codec8FrameNoCRC</c> tuple, <c>UdpChannelHeader</c> + <c>AvlDataEncapsulated</c> + <c>Codec8ExtendedFrameNoCRC</c> tuple or error string</returns>
 	public static (GenericDecodeResult result, object valueOrError) ParseHexadecimalString(string hexadecimal)
 	{

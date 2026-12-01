@@ -1,3 +1,6 @@
+## Version 1.1.0 (not released yet)
+- Minor optimizations
+
 ## Version 1.0.0 (released 2026-11-13)
 - Support .NET 11
 - Drop .NET 8 support

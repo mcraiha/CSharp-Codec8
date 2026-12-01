@@ -152,17 +152,7 @@ public static class Codec8UdpDecoder
 			return (GenericDecodeResult.OddNumberOfHexValues, "Input has odd number of hex values");
 		}
 
-		ReadOnlySpan<char> chars = hexadecimal;
-
-		// Two hex chars become one byte
-		byte[] inputAsBytes = new byte[chars.Length / 2];
-
-		for (int i = 0; i < inputAsBytes.Length; i++)
-		{
-			inputAsBytes[i] = byte.Parse(chars.Slice(i * 2, 2), System.Globalization.NumberStyles.HexNumber);
-		}
-
-		return ParseByteArray(inputAsBytes);
+		return ParseByteArray(Convert.FromHexString(hexadecimal));
 	}
 
 	/// <summary>
@@ -292,17 +282,7 @@ public static class Codec8ExtendedUdpDecoder
 			return (GenericDecodeResult.OddNumberOfHexValues, "Input has odd number of hex values");
 		}
 
-		ReadOnlySpan<char> chars = hexadecimal;
-
-		// Two hex chars become one byte
-		byte[] inputAsBytes = new byte[chars.Length / 2];
-
-		for (int i = 0; i < inputAsBytes.Length; i++)
-		{
-			inputAsBytes[i] = byte.Parse(chars.Slice(i * 2, 2), System.Globalization.NumberStyles.HexNumber);
-		}
-
-		return ParseByteArray(inputAsBytes);
+		return ParseByteArray(Convert.FromHexString(hexadecimal));
 	}
 
 	/// <summary>

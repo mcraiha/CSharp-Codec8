@@ -35,7 +35,7 @@ public sealed class UdpChannelHeader
 	{
 		int currentIndex = 0;
 		
-		this.packetLengthInBytes = BinaryPrimitives.ReverseEndianness(BitConverter.ToUInt16(bytes.Slice(currentIndex)));
+		this.packetLengthInBytes = BinaryPrimitives.ReadUInt16BigEndian(bytes.Slice(currentIndex));
 		currentIndex += 2;
 
 		this.packetId = new byte[2];
@@ -52,7 +52,7 @@ public sealed class UdpChannelHeader
 	/// <returns>Packet ID as Ushort</returns>
 	public ushort GetPacketIdAsUshort()
 	{
-		return BitConverter.ToUInt16(this.packetId);
+		return BinaryPrimitives.ReadUInt16LittleEndian(this.packetId);
 	}
 }
 
@@ -88,7 +88,7 @@ public sealed class AvlDataEncapsulated
 		this.avlPacketId = bytes[currentIndex];
 		currentIndex++;
 
-		this.imeiLengthInBytes = BinaryPrimitives.ReverseEndianness(BitConverter.ToUInt16(bytes.Slice(currentIndex)));
+		this.imeiLengthInBytes = BinaryPrimitives.ReadUInt16BigEndian(bytes.Slice(currentIndex));
 		currentIndex += 2;
 
 		this.imei = new byte[this.imeiLengthInBytes];
@@ -174,7 +174,7 @@ public static class Codec8UdpDecoder
 		int currentIndex = 0;
 
 		// Check that given length and given amount of bytes match
-		ushort firstTwoBytesWithEndiannessSwap = BinaryPrimitives.ReverseEndianness(BitConverter.ToUInt16(bytes));
+		ushort firstTwoBytesWithEndiannessSwap = BinaryPrimitives.ReadUInt16BigEndian(bytes);
 		if (firstTwoBytesWithEndiannessSwap + 2 != bytes.Length)
 		{
 			return (GenericDecodeResult.PacketLengthMismatch, $"Packet length is: {firstTwoBytesWithEndiannessSwap + 2} but actual data length is {bytes.Length}");
@@ -304,7 +304,7 @@ public static class Codec8ExtendedUdpDecoder
 		int currentIndex = 0;
 
 		// Check that given length and given amount of bytes match
-		ushort firstTwoBytesWithEndiannessSwap = BinaryPrimitives.ReverseEndianness(BitConverter.ToUInt16(bytes));
+		ushort firstTwoBytesWithEndiannessSwap = BinaryPrimitives.ReadUInt16BigEndian(bytes);
 		if (firstTwoBytesWithEndiannessSwap + 2 != bytes.Length)
 		{
 			return (GenericDecodeResult.PacketLengthMismatch, $"Packet length is: {firstTwoBytesWithEndiannessSwap + 2} but actual data length is {bytes.Length}");

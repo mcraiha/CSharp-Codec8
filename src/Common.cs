@@ -559,11 +559,8 @@ public static class Crc16
 			}	
 		}
 
-		if (BitConverter.IsLittleEndian)
-		{
-			crc = BinaryPrimitives.ReverseEndianness(crc);
-		}
-
-		return BitConverter.GetBytes(crc);
+		byte[] returnValue = new byte[sizeof(uint)];
+		BinaryPrimitives.WriteUInt32BigEndian(returnValue, crc);
+		return returnValue;
 	}
 }

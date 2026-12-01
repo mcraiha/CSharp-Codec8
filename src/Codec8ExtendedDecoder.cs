@@ -435,7 +435,7 @@ public static class Codec8ExtendedDecoder
 		int currentIndex = 0;
 
 		ReadOnlySpan<byte> preambleBytes = bytes.Slice(currentIndex, sizeof(uint));
-		uint preamble = BitConverter.ToUInt32(preambleBytes);
+		uint preamble = BinaryPrimitives.ReadUInt32LittleEndian(preambleBytes);
 		currentIndex += sizeof(uint);
 
 		if (preamble != preambleExpected)
@@ -498,7 +498,7 @@ public static class Codec8ExtendedDecoder
 
 		if (!crcBytes.SequenceEqual(calculateCrcFrom))
 		{
-			return (GenericDecodeResult.CrcMismatch, $"Mismatch in CRC: {BitConverter.ToString(calculateCrcFrom.ToArray()).Replace("-","")} vs. {BitConverter.ToString(crcBytes.ToArray()).Replace("-","")}");
+			return (GenericDecodeResult.CrcMismatch, $"Mismatch in CRC: {Convert.ToHexString(calculateCrcFrom.ToArray())} vs. {Convert.ToHexString(crcBytes.ToArray())}");
 		}
 		
 		Codec8ExtendedFrame frame = new Codec8ExtendedFrame(preambleBytes, dataFieldLengthBytes, codecId, numberOfData1, numberOfData2, avlDataBytesList, crcBytes);

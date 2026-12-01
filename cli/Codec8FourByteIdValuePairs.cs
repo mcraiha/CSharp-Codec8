@@ -1,4 +1,5 @@
 using System.Text;
+using System.Buffers.Binary;
 using Codec8;
 
 namespace Codec8Cli;
@@ -25,7 +26,7 @@ public sealed class Codec8FourByteIdValuePairs
 		{
 			string ordinalNumber = Common.TurnToOrdinal(ioCount);
 			sb.AppendLine($"↳ {ordinalNumber} IO ID\t{Id.ToString("X2")}\t{Id}");
-			sb.AppendLine($"↳ {ordinalNumber} IO Value\t{Common.GetByteArrayAsSplittedHex(Value, false)}\t{BytesToNumbers.GetUInt32(Value)} / {BytesToNumbers.GetInt32(Value)}");
+			sb.AppendLine($"↳ {ordinalNumber} IO Value\t{Common.GetByteArrayAsSplittedHex(Value, false)}\t{BinaryPrimitives.ReadUInt32LittleEndian(Value)} / {BinaryPrimitives.ReadInt32LittleEndian(Value)}");
 			ioCount++;
 		}
 
